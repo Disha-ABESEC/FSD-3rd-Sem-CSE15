@@ -1,14 +1,22 @@
-     console.log("1.start");
-
-     setTimeout(()=>{
-        console.log("2.setTimeout");
-     },0);
-
-     setImmediate(() =>{
-        console.log("3.setImmediate");
-     });
+// Experiment 1: EventEmitter, event handling and event loop
+const EventEmitter = require("events");
+ 
+const customEvent = new EventEmitter();
      
-     process.nextTick(()=>{
-        console.log("4.nextTick");
-     });
-     
+customEvent.on("greet", (name) => console.log(`Hello , ${name}!`));
+customEvent.on("exit", () => console.log("Exit event triggered."));
+customEvent.emit("greet", "Student");
+customEvent.emit("exit");
+//exp1
+
+const button = new EventEmitter();
+button.on("click", () => console.log("Button clicked!"));
+button.on("mouseover", () => console.log("Mouse is over the button!"));
+button.emit("click");
+button.emit("mouseover");
+
+console.log("Event loop demo: Start");
+process.nextTick(() => console.log("process.nextTick"));
+setTimeout(() => console.log("setTimeout"), 0);
+setImmediate(() => console.log("setImmediate"));
+console.log("Event loop demo: End");
